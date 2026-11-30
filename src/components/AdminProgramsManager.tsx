@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { logAudit } from "@/lib/audit";
 import {
   addDoc,
   collection,
@@ -245,13 +246,14 @@ export default function AdminProgramsManager() {
     load();
   }, []);
 
-  async function run(id: string, action: () => Promise<void>, okText: string) {
+  async function run(id: string, action: () => Promise<void>, okText: string, label?: string) {
     setBusyId(id);
     setMessage(null);
     try {
       await action();
       clearProgramsCache();
       await load();
+      logAudit("program", `${okText.replace(/।$/, "")}${label ? ` — ${label}` : ""}`);
       setMessage({ type: "ok", text: okText });
     } catch {
       setMessage({
@@ -349,7 +351,8 @@ export default function AdminProgramsManager() {
                 async () => {
                   await addDoc(collection(getFirebaseDb(), "programs"), toPayload(d));
                 },
-                "নতুন প্রোগ্রাম যোগ হয়েছে।"
+                "নতুন প্রোগ্রাম যোগ হয়েছে।",
+                d.title
               );
             }}
           />
@@ -384,7 +387,8 @@ export default function AdminProgramsManager() {
                     async () => {
                       await updateDoc(doc(getFirebaseDb(), "programs", p.id), toPayload(d, p.slug));
                     },
-                    "সেভ হয়েছে।"
+                    "সেভ হয়েছে।",
+                    d.title
                   );
                 }}
                 onDelete={() => {
@@ -394,7 +398,8 @@ export default function AdminProgramsManager() {
                     async () => {
                       await deleteDoc(doc(getFirebaseDb(), "programs", p.id));
                     },
-                    "প্রোগ্রাম মুছে ফেলা হয়েছে।"
+                    "প্রোগ্রাম মুছে ফেলা হয়েছে।",
+                    p.title
                   );
                 }}
               />

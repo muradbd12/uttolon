@@ -18,6 +18,7 @@ import AdmissionFeeSummary from "@/components/dashboard/AdmissionFeeSummary";
 import ProgressReport from "@/components/dashboard/ProgressReport";
 import QuranProgressCard from "@/components/dashboard/QuranProgressCard";
 import CertificatesCard from "@/components/dashboard/CertificatesCard";
+import StudentDocumentsCard from "@/components/dashboard/StudentDocumentsCard";
 import GuardianChildActivity from "@/components/dashboard/GuardianChildActivity";
 import ProgressTrend from "@/components/dashboard/ProgressTrend";
 import RoleWelcome from "@/components/dashboard/RoleWelcome";
@@ -202,6 +203,10 @@ export default function GuardianDashboardContent() {
 
           <div className="mt-6">
             <CertificatesCard studentUid={selectedUid} />
+          </div>
+
+          <div className="mt-6">
+            <StudentDocumentsCard studentUid={selectedUid} studentName={selectedChild?.name} uploaderRole="guardian" />
           </div>
 
           <div className="mt-6">

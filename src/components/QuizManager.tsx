@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { logAudit } from "@/lib/audit";
 import { collection, deleteDoc, doc, getDoc, getDocs, limit, query, updateDoc, where, writeBatch, serverTimestamp } from "firebase/firestore";
 import { getFirebaseAuth, getFirebaseDb } from "@/lib/firebase";
 import { SCHOOL_LEVELS } from "@/lib/books";
@@ -66,6 +67,7 @@ function Results({ quizId }: { quizId: string }) {
       const db = getFirebaseDb();
       await deleteDoc(doc(db, "quizResults", r.id));
       await deleteDoc(doc(db, "quizAttempts", r.id)).catch(() => {});
+      logAudit("quiz", `টেস্টের ফলাফল মুছে আবার দিতে দেওয়া হয়েছে: ${r.studentName} (আগের স্কোর ${r.score}/${r.total})`);
       setRows((prev) => (prev ? prev.filter((x) => x.id !== r.id) : prev));
     } catch {
       window.alert("মোছা যায়নি — Firestore Rules Publish করা আছে কিনা দেখুন।");
@@ -345,6 +347,7 @@ export default function QuizManager() {
       const db = getFirebaseDb();
       await deleteDoc(doc(db, "quizzes", q.id));
       await deleteDoc(doc(db, "quizKeys", q.id));
+      logAudit("quiz", `টেস্ট মুছে ফেলা: ${q.title}`);
       await load();
     } catch {
       setMsg({ ok: false, text: "মোছা যায়নি।" });

@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { logAuditServer } from "@/lib/auditServer";
 import { randomBytes } from "crypto";
 import { FieldValue } from "firebase-admin/firestore";
 import { getAdminAuth, getAdminDb } from "@/lib/firebase-admin";
@@ -79,6 +80,12 @@ export async function POST(req: NextRequest) {
       createdAt: FieldValue.serverTimestamp(),
     });
 
+    await logAuditServer(db, {
+      area: "certificate",
+      action: `সনদ দেওয়া হয়েছে: ${(user.name as string) || ""} — ${title} (${certNo})`,
+      actorUid: decoded.uid,
+      actorEmail: decoded.email || "",
+    });
     return NextResponse.json({ id: ref.id, certNo, verifyCode });
   } catch (err) {
     console.error("[issue-certificate] unexpected error:", err);

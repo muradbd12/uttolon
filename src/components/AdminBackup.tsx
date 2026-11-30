@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { logAudit } from "@/lib/audit";
 import { collection, getDocs } from "firebase/firestore";
 import { getFirebaseDb } from "@/lib/firebase";
 import { DatabaseBackup, Loader2, CheckCircle2, AlertCircle, ShieldAlert } from "lucide-react";
@@ -19,6 +20,8 @@ const COLLECTIONS: { key: string; label: string }[] = [
   { key: "homeworkSubmissions", label: "হোমওয়ার্ক জমা" },
   { key: "quranLogs", label: "কুরআন শিক্ষা রেকর্ড" },
   { key: "certificates", label: "সনদ" },
+  { key: "studentDocuments", label: "শিক্ষার্থীর ডকুমেন্ট" },
+  { key: "auditLogs", label: "অডিট লগ" },
   { key: "quizzes", label: "অনলাইন টেস্ট" },
   { key: "quizKeys", label: "টেস্টের সঠিক উত্তর" },
   { key: "quizResults", label: "টেস্টের ফলাফল" },
@@ -116,6 +119,7 @@ export default function AdminBackup() {
     a.download = `uttolon-backup-${new Date().toISOString().slice(0, 10)}.json`;
     a.click();
     URL.revokeObjectURL(url);
+    logAudit("backup", `ডেটা ব্যাকআপ ডাউনলোড করা হয়েছে${errors.length ? ` (${errors.length}টা সংগ্রহ পড়া যায়নি)` : ""}`);
 
     setRunning(false);
     setFinished(true);

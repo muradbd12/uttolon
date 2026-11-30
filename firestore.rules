@@ -147,6 +147,23 @@ service cloud.firestore {
       allow create: if false;
     }
 
+    match /auditLogs/{logId} {
+      allow create: if (isAdmin() || isTeacher()) && request.resource.data.actorUid == request.auth.uid;
+      allow read: if isAdmin();
+      allow update, delete: if false;
+    }
+
+    match /studentDocuments/{docId} {
+      allow create: if isAdmin()
+        || (request.auth != null
+            && request.resource.data.uploadedBy == request.auth.uid
+            && (request.resource.data.studentUid == request.auth.uid || isGuardianOf(request.resource.data.studentUid)));
+      allow read: if isAdmin()
+        || (request.auth != null && resource.data.studentUid == request.auth.uid)
+        || isGuardianOf(resource.data.studentUid);
+      allow update, delete: if isAdmin();
+    }
+
     match /fees/{feeId} {
       allow create, update, delete: if isSuperAdmin();
       allow read: if isAdmin()

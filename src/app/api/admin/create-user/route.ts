@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { logAuditServer } from "@/lib/auditServer";
 import { allocateStudentId } from "@/lib/studentId";
 import { getAdminAuth, getAdminDb } from "@/lib/firebase-admin";
 import { identifierToEmail } from "@/lib/identifier";
@@ -129,6 +130,12 @@ export async function POST(req: NextRequest) {
         ...(studentId ? { studentId } : {}),
       });
 
+    await logAuditServer(db, {
+      area: "user",
+      action: `নতুন ${role} অ্যাকাউন্ট তৈরি: ${name} (${identifier})${studentId ? `, স্টুডেন্ট আইডি ${studentId}` : ""}`,
+      actorUid: decoded.uid,
+      actorEmail: decoded.email || "",
+    });
     return NextResponse.json({ uid: userRecord.uid, email, studentId });
   } catch (err: unknown) {
     console.error("[create-user] unexpected error:", err);

@@ -30,6 +30,7 @@ import {
   ListChecks,
   BookOpenCheck,
   BadgeCheck,
+  ScrollText,
   Image as ImageIcon,
   Menu,
   X,
@@ -71,6 +72,8 @@ const navGroups: NavGroup[] = [
       { href: "/admin/quizzes", label: "অনলাইন টেস্ট", icon: ListChecks },
       { href: "/admin/quran", label: "কুরআন অগ্রগতি", icon: BookOpenCheck },
       { href: "/admin/certificates", label: "সনদ (সার্টিফিকেট)", icon: BadgeCheck },
+      { href: "/admin/documents", label: "ডকুমেন্ট", icon: FolderOpen },
+      { href: "/admin/audit", label: "অডিট লগ", icon: ScrollText },
     ],
   },
   {

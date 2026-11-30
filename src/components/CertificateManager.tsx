@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
+import { logAudit } from "@/lib/audit";
 import { collection, deleteDoc, doc, getDocs, limit, orderBy, query, where } from "firebase/firestore";
 import { getFirebaseAuth, getFirebaseDb } from "@/lib/firebase";
 import { withTimeout } from "@/lib/withTimeout";
@@ -106,6 +107,7 @@ export default function CertificateManager() {
       await deleteDoc(doc(getFirebaseDb(), "certificates", c.id));
       setCerts((prev) => (prev ? prev.filter((x) => x.id !== c.id) : prev));
       if (preview?.id === c.id) setPreview(null);
+      logAudit("certificate", `সনদ মুছে ফেলা: ${c.studentName} — ${c.title} (${c.certNo})`);
     } catch {
       setMsg({ ok: false, text: "মোছা যায়নি।" });
     }

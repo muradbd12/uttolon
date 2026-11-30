@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { logAudit } from "@/lib/audit";
 import {
   collection,
   getDocs,
@@ -151,6 +152,7 @@ export default function AdminFeeForm() {
       });
       (e.target as HTMLFormElement).reset();
       setStatus("saved");
+      logAudit("fee", `মাসিক ফি সেভ: ${student?.name || "স্টুডেন্ট"} — ${month}, পরিশোধিত ${amountPaid} টাকা (প্রদেয় ${Math.max(amountDue - discount + fine, 0)} টাকা)`);
       if (amountPaid > 0) {
         setReceiptEntry({
           month,

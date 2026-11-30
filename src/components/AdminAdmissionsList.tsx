@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import { logAudit } from "@/lib/audit";
 import { useRouter } from "next/navigation";
 import { collection, getDocs, orderBy, query, doc, updateDoc, deleteDoc, runTransaction, serverTimestamp, type Timestamp } from "firebase/firestore";
 import { getFirebaseDb } from "@/lib/firebase";
@@ -224,6 +225,7 @@ export default function AdminAdmissionsList() {
     try {
       await withTimeout(deleteDoc(doc(getFirebaseDb(), "admissions", a.id)));
       setApps((prev) => (prev ? prev.filter((x) => x.id !== a.id) : prev));
+      logAudit("admission", `ভর্তি আবেদন মুছে ফেলা হয়েছে: ${a.studentNameBn || a.studentNameEn || "নাম নেই"} (${a.shortId || a.id.slice(0, 8).toUpperCase()})`);
     } catch {
       setError(true);
     } finally {
@@ -309,6 +311,7 @@ export default function AdminAdmissionsList() {
       setApps((prev) => (prev ? prev.map((x) => (x.id === a.id ? { ...x, totalFee: fee, due: newDue } : x)) : prev));
       setEditingFeeId(null);
       setPayAmount(newDue > 0 ? String(newDue) : "");
+      logAudit("fee", `ভর্তি ফি বদলানো: ${a.studentNameBn || a.studentNameEn || "নাম নেই"} — ${a.totalFee || 0} টাকা থেকে ${fee} টাকা`);
     } catch {
       setPayError("ফি আপডেট করা যায়নি — আবার চেষ্টা করুন।");
     } finally {
@@ -379,6 +382,7 @@ export default function AdminAdmissionsList() {
       });
       setPayAmount("");
       void loadHistory(a);
+      logAudit("payment", `পেমেন্ট নেওয়া হয়েছে: ${a.studentNameBn || a.studentNameEn || "নাম নেই"} (${a.shortId || a.id.slice(0, 8).toUpperCase()}) — ${result.pay} টাকা, ${payMethod}; বকেয়া এখন ${Math.max(result.newDue, 0)} টাকা`);
     } catch (err) {
       const msg = err instanceof Error ? err.message : "";
       setPayError(

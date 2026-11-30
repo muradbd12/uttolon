@@ -17,6 +17,7 @@ import ProgressReport from "@/components/dashboard/ProgressReport";
 import StudentHomework from "@/components/dashboard/StudentHomework";
 import QuranProgressCard from "@/components/dashboard/QuranProgressCard";
 import CertificatesCard from "@/components/dashboard/CertificatesCard";
+import StudentDocumentsCard from "@/components/dashboard/StudentDocumentsCard";
 import ProgressTrend from "@/components/dashboard/ProgressTrend";
 import RoleWelcome from "@/components/dashboard/RoleWelcome";
 import DashboardAlerts from "@/components/dashboard/DashboardAlerts";
@@ -140,6 +141,8 @@ export default function StudentDashboardContent() {
             <QuranProgressCard studentUid={profile?.uid} />
 
             <CertificatesCard studentUid={profile?.uid} />
+
+            <StudentDocumentsCard studentUid={profile?.uid} studentName={profile?.name} uploaderRole="student" />
           </div>
 
           {/* Right column */}

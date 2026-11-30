@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { bdDaysAgo } from "@/lib/dates";
 import { collection, getDocs } from "firebase/firestore";
 import { getFirebaseDb } from "@/lib/firebase";
 
@@ -30,9 +31,7 @@ const BN_WEEKDAYS = ["রবি", "সোম", "মঙ্গল", "বুধ", "
 function last7Days(): string[] {
   const out: string[] = [];
   for (let i = 6; i >= 0; i--) {
-    const d = new Date();
-    d.setDate(d.getDate() - i);
-    out.push(d.toISOString().slice(0, 10));
+    out.push(bdDaysAgo(i));
   }
   return out;
 }

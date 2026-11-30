@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { useSiteSettings } from "@/lib/useSiteSettings";
 import Link from "next/link";
 import { doc, getDoc } from "firebase/firestore";
 import { getFirebaseDb } from "@/lib/firebase";
@@ -10,6 +11,7 @@ import AddToCartButton from "@/components/AddToCartButton";
 import CartFloatingButton from "@/components/CartFloatingButton";
 
 export default function BookDetail({ id }: { id: string }) {
+  const site = useSiteSettings();
   const [book, setBook] = useState<Book | null | undefined>(undefined);
 
   useEffect(() => {
@@ -72,7 +74,7 @@ export default function BookDetail({ id }: { id: string }) {
             <div className="mt-7 flex flex-wrap items-center gap-3">
               <AddToCartButton type="book" id={book.id} large />
               <a
-                href={whatsappOrderLink(book)}
+                href={whatsappOrderLink(book, site.whatsapp)}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 rounded-sm border border-teal-deep px-5 py-3 text-sm font-medium text-teal-deep hover:bg-teal-soft"

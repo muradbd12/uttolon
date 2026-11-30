@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { useSiteSettings } from "@/lib/useSiteSettings";
 import Link from "next/link";
 import { doc, getDoc } from "firebase/firestore";
 import { getFirebaseDb } from "@/lib/firebase";
@@ -25,6 +26,7 @@ const CUSTOMER_KEY = "uttolon-cart-customer";
 const inputCls = "w-full rounded-sm border border-line bg-paper px-3 py-2.5 text-sm text-ink outline-none focus:border-ink";
 
 export default function CartView() {
+  const site = useSiteSettings();
   const lines = useCart();
   const [info, setInfo] = useState<Record<string, Info>>({});
   const [loaded, setLoaded] = useState(false);
@@ -111,6 +113,7 @@ export default function CartView() {
       );
       const data = await res.json();
       if (res.status === 409) throw new Error(`"${data.title || "একটা আইটেম"}" এখন পাওয়া যাচ্ছে না — কার্ট থেকে সরিয়ে আবার চেষ্টা করুন।`);
+      if (res.status === 429) throw new Error("একই নম্বর থেকে অল্প সময়ে অনেক অর্ডার এসেছে — কিছুক্ষণ পরে আবার চেষ্টা করুন, অথবা সরাসরি WhatsApp-এ যোগাযোগ করুন।");
       if (res.status === 400) throw new Error("নাম, মোবাইল নম্বর (কমপক্ষে ১০ সংখ্যা) ও ঠিকানা সঠিকভাবে দিন।");
       if (!res.ok) throw new Error("অর্ডার জমা হয়নি — ইন্টারনেট দেখে একটু পরে আবার চেষ্টা করুন।");
       try {
@@ -141,7 +144,7 @@ export default function CartView() {
           WhatsApp-এ যোগাযোগ করে ডেলিভারির বিষয়ে জানাব।
         </p>
         <a
-          href={whatsappCartLink(placed)}
+          href={whatsappCartLink(placed, site.whatsapp)}
           target="_blank"
           rel="noopener noreferrer"
           className="mt-5 inline-flex items-center gap-2 rounded-sm bg-teal-deep px-6 py-3 text-sm font-medium text-paper hover:opacity-90"

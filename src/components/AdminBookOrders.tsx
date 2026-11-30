@@ -3,7 +3,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { collection, deleteDoc, doc, getDocs, limit, orderBy, query, updateDoc } from "firebase/firestore";
 import { getFirebaseDb } from "@/lib/firebase";
-import { WHATSAPP_NUMBER } from "@/lib/books";
 import { AlertCircle, Loader2, MessageCircle, Phone, Trash2 } from "lucide-react";
 
 type Status = "new" | "confirmed" | "delivered" | "cancelled";

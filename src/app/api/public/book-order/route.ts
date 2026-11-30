@@ -33,6 +33,15 @@ export async function POST(req: NextRequest) {
     }
     if (items.length === 0) return NextResponse.json({ error: "empty_cart" }, { status: 400 });
 
+    // flood guard: at most 5 orders per phone number per hour (checked without needing an index)
+    const recent = await db.collection("bookOrders").where("mobile", "==", mobile).limit(25).get();
+    const hourAgo = Date.now() - 3600 * 1000;
+    const lastHour = recent.docs.filter((d) => {
+      const t = d.data().createdAt as { toMillis?: () => number } | undefined;
+      return t && typeof t.toMillis === "function" && t.toMillis() > hourAgo;
+    }).length;
+    if (lastHour >= 5) return NextResponse.json({ error: "too_many" }, { status: 429 });
+
     const lines: Line[] = [];
     for (const it of items) {
       const qty = Math.max(1, Math.min(Math.round(Number(it.qty) || 1), 20));

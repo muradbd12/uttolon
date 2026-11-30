@@ -35,9 +35,9 @@ export const SUBJECTS = [
 // গেটওয়ে লাগে না।
 export const WHATSAPP_NUMBER = "8801824020933";
 
-export function whatsappOrderLink(book: Pick<Book, "title" | "price">) {
+export function whatsappOrderLink(book: Pick<Book, "title" | "price">, number: string = WHATSAPP_NUMBER) {
   const message = `আসসালামু আলাইকুম, আমি "${book.title}" (${book.price.toLocaleString("bn-BD")} টাকা) বইটি অর্ডার করতে চাই।`;
-  return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+  return `https://wa.me/${number}?text=${encodeURIComponent(message)}`;
 }
 
 // The WhatsApp text for a whole cart order that was already saved on the server (so it carries
@@ -50,7 +50,7 @@ export function whatsappCartLink(o: {
   mobile: string;
   address: string;
   note?: string;
-}) {
+}, number: string = WHATSAPP_NUMBER) {
   const bn = (n: number) => n.toLocaleString("bn-BD");
   const rows = o.lines
     .map((l, i) => {
@@ -71,5 +71,5 @@ export function whatsappCartLink(o: {
     `ঠিকানা: ${o.address}`,
     ...(o.note ? [`মন্তব্য: ${o.note}`] : []),
   ].join("\n");
-  return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+  return `https://wa.me/${number}?text=${encodeURIComponent(message)}`;
 }

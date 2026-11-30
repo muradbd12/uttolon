@@ -2,6 +2,10 @@ rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
 
+    function okStr(d, k, n) {
+      return !(k in d) || d[k] == null || (d[k] is string && d[k].size() <= n);
+    }
+
     function isAdmin() {
       return request.auth != null &&
         exists(/databases/$(database)/documents/users/$(request.auth.uid)) &&
@@ -34,14 +38,36 @@ service cloud.firestore {
     }
 
     match /admissions/{applicationId} {
-      allow create: if true;
+      allow create: if !('studentUid' in request.resource.data)
+        && request.resource.data.keys().size() <= 100
+        && request.resource.data.status == 'new'
+        && request.resource.data.totalFee is number
+        && request.resource.data.totalPaid is number
+        && request.resource.data.due is number
+        && request.resource.data.totalPaid > 0
+        && request.resource.data.totalFee <= 500000
+        && request.resource.data.totalPaid <= request.resource.data.totalFee
+        && request.resource.data.due == request.resource.data.totalFee - request.resource.data.totalPaid
+        && request.resource.data.submittedAt == request.time
+        && okStr(request.resource.data, 'studentNameBn', 150)
+        && okStr(request.resource.data, 'studentNameEn', 150)
+        && okStr(request.resource.data, 'mobile', 30)
+        && okStr(request.resource.data, 'guardianMobile', 30)
+        && okStr(request.resource.data, 'photoUrl', 600)
+        && okStr(request.resource.data, 'signatureUrl', 600);
       allow read: if isAdmin()
         || (request.auth != null && resource.data.studentUid == request.auth.uid)
         || isGuardianOf(resource.data.studentUid);
       allow update, delete: if isAdmin();
 
       match /payments/{paymentId} {
-        allow create: if true;
+        // a payment can be added by anyone only in the same batch that creates the admission;
+        // later payments are written by the admin or by the server
+        allow create: if isAdmin()
+          || (!exists(/databases/$(database)/documents/admissions/$(applicationId))
+              && request.resource.data.amount is number
+              && request.resource.data.amount > 0
+              && request.resource.data.amount <= 500000);
         allow read, update, delete: if isAdmin();
       }
     }
@@ -148,7 +174,9 @@ service cloud.firestore {
     }
 
     match /auditLogs/{logId} {
-      allow create: if (isAdmin() || isTeacher()) && request.resource.data.actorUid == request.auth.uid;
+      allow create: if (isAdmin() || isTeacher())
+        && request.resource.data.actorUid == request.auth.uid
+        && request.resource.data.actorEmail == request.auth.token.email;
       allow read: if isAdmin();
       allow update, delete: if false;
     }
@@ -157,11 +185,20 @@ service cloud.firestore {
       allow create: if isAdmin()
         || (request.auth != null
             && request.resource.data.uploadedBy == request.auth.uid
+            && request.resource.data.uploaderRole in ['guardian', 'student']
+            && okStr(request.resource.data, 'fileUrl', 600)
+            && okStr(request.resource.data, 'title', 120)
+            && okStr(request.resource.data, 'note', 500)
             && (request.resource.data.studentUid == request.auth.uid || isGuardianOf(request.resource.data.studentUid)));
       allow read: if isAdmin()
         || (request.auth != null && resource.data.studentUid == request.auth.uid)
         || isGuardianOf(resource.data.studentUid);
       allow update, delete: if isAdmin();
+    }
+
+    match /siteSettings/{settingId} {
+      allow read: if true;
+      allow create, update, delete: if isAdmin();
     }
 
     match /fees/{feeId} {
@@ -182,7 +219,16 @@ service cloud.firestore {
     }
 
     match /scholarshipApplications/{applicationId} {
-      allow create: if true;
+      allow create: if request.resource.data.keys().size() <= 14
+        && request.resource.data.status == 'pending'
+        && request.resource.data.submittedAt == request.time
+        && okStr(request.resource.data, 'studentName', 150)
+        && okStr(request.resource.data, 'className', 60)
+        && okStr(request.resource.data, 'mobile', 30)
+        && okStr(request.resource.data, 'guardianMobile', 30)
+        && okStr(request.resource.data, 'academicPerformance', 4000)
+        && okStr(request.resource.data, 'familyCircumstances', 4000)
+        && okStr(request.resource.data, 'reason', 4000);
       allow read, update, delete: if isAdmin();
     }
 
@@ -197,7 +243,13 @@ service cloud.firestore {
     }
 
     match /contactMessages/{messageId} {
-      allow create: if true;
+      allow create: if request.resource.data.keys().size() <= 10
+        && request.resource.data.status == 'new'
+        && request.resource.data.submittedAt == request.time
+        && okStr(request.resource.data, 'name', 150)
+        && okStr(request.resource.data, 'message', 4000)
+        && okStr(request.resource.data, 'phone', 40)
+        && okStr(request.resource.data, 'subject', 200);
       allow read, update, delete: if isAdmin();
     }
 

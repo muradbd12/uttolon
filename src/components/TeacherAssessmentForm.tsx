@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { bdToday } from "@/lib/dates";
 import {
   collection,
   getDocs,
@@ -115,7 +116,7 @@ export default function TeacherAssessmentForm() {
         practice,
         assessment,
         recoveryActive,
-        date: new Date().toISOString().slice(0, 10),
+        date: bdToday(),
         enteredBy,
         createdAt: serverTimestamp(),
       });

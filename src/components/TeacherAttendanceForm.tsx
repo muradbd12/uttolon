@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { bdToday } from "@/lib/dates";
 import { collection, getDocs, query, where, doc, writeBatch, serverTimestamp } from "firebase/firestore";
 import { getFirebaseAuth, getFirebaseDb } from "@/lib/firebase";
 import { CheckCircle2, AlertCircle, Loader2 } from "lucide-react";
@@ -8,7 +9,7 @@ import { CheckCircle2, AlertCircle, Loader2 } from "lucide-react";
 type StudentOption = { uid: string; name: string; className: string | null };
 
 function todayStr() {
-  return new Date().toISOString().slice(0, 10);
+  return bdToday();
 }
 
 export default function TeacherAttendanceForm() {

@@ -1,3 +1,6 @@
+"use client";
+
+import { useSiteSettings } from "@/lib/useSiteSettings";
 export type ReceiptData = {
   photoUrl?: string;
   signatureUrl?: string;
@@ -70,6 +73,7 @@ export default function AdmissionReceiptCard({
   applicationId?: string;
   dateLabel?: string;
 }) {
+  const site = useSiteSettings();
   return (
     <div id="printable-receipt" className="rounded-sm border border-line bg-paper p-3 text-[12.5px] sm:p-4 print:mt-0 print:border-none print:p-0">
       {/* ===== OFFICE COPY ===== */}
@@ -235,9 +239,9 @@ export default function AdmissionReceiptCard({
       </div>
 
       <div className="mt-1.5 flex flex-col items-center gap-0.5 border-t border-line pt-1 text-center text-[10px] text-ink-soft/70 sm:flex-row sm:justify-between">
-        <span>কাতারী টাওয়ার, কলেজ রোড, আমিশাপাড়া, সোনাইমুড়ী, নোয়াখালী</span>
+        <span>{site.addressBn}</span>
         <span className="font-medium text-ink">www.uttolonbd.com</span>
-        <span>info@uttolonbd.com</span>
+        <span>{site.email}</span>
       </div>
 
       {/* ===== কাটার লাইন ===== */}

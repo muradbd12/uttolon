@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { getSiteSettingsServer } from "@/lib/siteSettingsServer";
 import { Phone, Mail, MapPin, Clock } from "lucide-react";
 import ContactForm from "@/components/ContactForm";
 
@@ -7,14 +8,16 @@ export const metadata: Metadata = {
   description: "উত্তোলনের সাথে যোগাযোগ করুন।",
 };
 
-const info = [
-  { icon: MapPin, label: "ঠিকানা", value: "Qatari Tower, College Road, Amishapara, Sonaimuri, Noakhali" },
-  { icon: Phone, label: "ফোন", value: "01824-020933 · 01577-886349" },
-  { icon: Mail, label: "ইমেইল", value: "info@uttolonbd.com" },
-  { icon: Clock, label: "অফিস সময়", value: "সকাল ৯টা – রাত ৯টা" },
-];
+export const revalidate = 300;
 
-export default function ContactPage() {
+export default async function ContactPage() {
+  const site = await getSiteSettingsServer();
+  const info = [
+    { icon: MapPin, label: "ঠিকানা", value: site.address },
+    { icon: Phone, label: "ফোন", value: [site.phone1, site.phone2].filter(Boolean).join(" · ") },
+    { icon: Mail, label: "ইমেইল", value: site.email },
+    { icon: Clock, label: "অফিস সময়", value: site.hours },
+  ];
   return (
     <section>
       <div className="mx-auto grid max-w-5xl grid-cols-1 gap-14 px-5 py-16 sm:px-8 sm:py-20 lg:grid-cols-2">

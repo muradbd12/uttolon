@@ -4,6 +4,8 @@ import { useEffect } from "react";
 import { usePathname } from "next/navigation";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import AnnouncementBar from "@/components/AnnouncementBar";
+import WhatsAppFloat from "@/components/WhatsAppFloat";
 
 // এই ৪টা সেকশন নিজেদের ভেতরেই নেভিগেশন/চেহারা সামলায় (লগইন পেজ,
 // ড্যাশবোর্ড, বা এখন Admin-এর নতুন সাইডবার) — তাই এখানে ওয়েবসাইটের
@@ -30,9 +32,11 @@ export default function SiteChrome({ children }: { children: React.ReactNode }) 
 
   return (
     <>
+      <AnnouncementBar />
       <Header />
       <main>{children}</main>
       <Footer />
+      <WhatsAppFloat />
     </>
   );
 }

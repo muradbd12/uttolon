@@ -1,16 +1,19 @@
+"use client";
+
 import Link from "next/link";
+import { useSiteSettings } from "@/lib/useSiteSettings";
 import { Phone, Mail, MapPin } from "lucide-react";
 import InstallAppButton from "@/components/InstallAppButton";
 
-const CONTACT = {
-  address: "Qatari Tower, College Road, Amishapara, Sonaimuri, Noakhali",
-  phones: ["01824-020933", "01577-886349"],
-  email: "info@uttolonbd.com",
-  facebook: "https://www.facebook.com/share/1GjxNBcK3u/",
-  youtube: "https://www.youtube.com/@uttolon",
-};
-
 export default function Footer() {
+  const site = useSiteSettings();
+  const CONTACT = {
+    address: site.address,
+    phones: [site.phone1, site.phone2].filter(Boolean),
+    email: site.email,
+    facebook: site.facebook,
+    youtube: site.youtube,
+  };
   return (
     <footer className="border-t border-line bg-ink text-paper/90">
       <div className="mx-auto grid max-w-7xl grid-cols-1 gap-10 px-5 py-14 sm:grid-cols-2 sm:px-8 lg:grid-cols-5">

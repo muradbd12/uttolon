@@ -1,15 +1,14 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { bdDaysAgo } from "@/lib/dates";
 import { collection, getDocs, query, where } from "firebase/firestore";
 import { getFirebaseDb } from "./firebase";
 
 export type AbsenceInfo = { count: number; mostRecentDate: string | null };
 
 function daysAgo(n: number) {
-  const d = new Date();
-  d.setDate(d.getDate() - n);
-  return d.toISOString().slice(0, 10);
+  return bdDaysAgo(n);
 }
 
 // গত ৭ দিনে কতবার অনুপস্থিত ছিল — Guardian/Student dashboard-এর

@@ -50,7 +50,7 @@ export default async function ProgramDetailPage({ params }: Props) {
 
   return (
     <section className="bg-paper-raised">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(courseLd) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(courseLd).replace(/</g, "\\u003c") }} />
       <div className="mx-auto max-w-4xl px-5 py-12 sm:px-8 sm:py-16">
         <Link href="/programs" className="flex w-fit items-center gap-1.5 text-sm text-ink-soft hover:text-ink">
           <ArrowLeft size={14} /> সব প্রোগ্রাম

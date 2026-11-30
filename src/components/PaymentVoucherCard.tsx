@@ -1,3 +1,6 @@
+"use client";
+
+import { useSiteSettings } from "@/lib/useSiteSettings";
 export type VoucherData = {
   idLabel?: string;
   title?: string; // e.g. "মাসিক ফি রশিদ"; defaults to "মানি রিসিট"
@@ -36,6 +39,7 @@ function Item({ label, value }: { label: string; value?: string }) {
 }
 
 export default function PaymentVoucherCard({ data, id = "printable-voucher" }: { data: VoucherData; id?: string }) {
+  const site = useSiteSettings();
   const isFullyPaid = data.due <= 0;
   const isPartial = data.due > 0 && data.totalPaid > 0;
   const statusLabel = isFullyPaid ? "সম্পূর্ণ পরিশোধ" : isPartial ? "আংশিক পরিশোধ" : "বকেয়া";
@@ -136,9 +140,9 @@ export default function PaymentVoucherCard({ data, id = "printable-voucher" }: {
       </div>
 
       <div className="mt-2 flex flex-col items-center gap-0.5 border-t border-line pt-1 text-center text-[10px] text-ink-soft/70 sm:flex-row sm:justify-between">
-        <span>কাতারী টাওয়ার, কলেজ রোড, আমিশাপাড়া, সোনাইমুড়ী, নোয়াখালী</span>
+        <span>{site.addressBn}</span>
         <span className="font-medium text-ink">www.uttolonbd.com</span>
-        <span>info@uttolonbd.com</span>
+        <span>{site.email}</span>
       </div>
 
       {/* ===== কাটার লাইন ===== */}

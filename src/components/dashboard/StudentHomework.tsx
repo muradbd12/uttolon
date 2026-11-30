@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { bdToday } from "@/lib/dates";
 import { collection, doc, getDocs, query, serverTimestamp, setDoc, where } from "firebase/firestore";
 import { CheckCircle2, Loader2, ImagePlus, X, AlertCircle, MessageSquare } from "lucide-react";
 import { getFirebaseDb } from "@/lib/firebase";
@@ -41,7 +42,7 @@ function HomeworkRow({
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
-  const today = new Date().toISOString().slice(0, 10);
+  const today = bdToday();
   const overdue = !!h.dueDate && today > h.dueDate;
 
   async function addImages(files: FileList | null) {

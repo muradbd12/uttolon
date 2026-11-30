@@ -31,6 +31,7 @@ import {
   BookOpenCheck,
   BadgeCheck,
   ScrollText,
+  SlidersHorizontal,
   Image as ImageIcon,
   Menu,
   X,
@@ -74,6 +75,7 @@ const navGroups: NavGroup[] = [
       { href: "/admin/certificates", label: "সনদ (সার্টিফিকেট)", icon: BadgeCheck },
       { href: "/admin/documents", label: "ডকুমেন্ট", icon: FolderOpen },
       { href: "/admin/audit", label: "অডিট লগ", icon: ScrollText },
+      { href: "/admin/site-settings", label: "সাইট সেটিংস", icon: SlidersHorizontal },
     ],
   },
   {

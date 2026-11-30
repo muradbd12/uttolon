@@ -11,7 +11,11 @@ export function useHomework(className: string | null | undefined) {
   const [items, setItems] = useState<HomeworkItem[] | null>(null);
 
   useEffect(() => {
-    if (!className) return;
+    setItems(null);
+    if (!className) {
+      setItems([]);
+      return;
+    }
     let cancelled = false;
     async function load() {
       try {

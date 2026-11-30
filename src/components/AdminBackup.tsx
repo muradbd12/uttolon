@@ -35,6 +35,7 @@ const COLLECTIONS: { key: string; label: string }[] = [
   { key: "practicalLearning", label: "Practical Learning" },
   { key: "teacherProfiles", label: "শিক্ষক প্রোফাইল" },
   { key: "programs", label: "প্রোগ্রাম ও ফি" },
+  { key: "siteSettings", label: "সাইট সেটিংস" },
   { key: "books", label: "বই" },
   { key: "bookBundles", label: "বুক সেট" },
   { key: "bookOrders", label: "বইয়ের অর্ডার" },

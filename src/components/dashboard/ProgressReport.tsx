@@ -5,7 +5,7 @@ import { useAttendanceSummary } from "@/lib/useAttendanceSummary";
 import { useFees } from "@/lib/useFees";
 import { useAdmissionFee } from "@/lib/useAdmissionFee";
 import { printIsolated } from "@/lib/printReceipt";
-import { Printer, GraduationCap } from "lucide-react";
+import { Printer } from "lucide-react";
 
 function todayBn() {
   return new Date().toLocaleDateString("bn-BD", { year: "numeric", month: "long", day: "numeric" });

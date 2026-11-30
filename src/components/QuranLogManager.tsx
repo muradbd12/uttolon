@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
+import { bdToday } from "@/lib/dates";
 import { addDoc, collection, deleteDoc, doc, getDocs, limit, orderBy, query, serverTimestamp, where } from "firebase/firestore";
 import { getFirebaseAuth, getFirebaseDb } from "@/lib/firebase";
 import { QURAN_RATINGS, QURAN_TYPES, mapQuranLog, ratingStyle, type QuranLog, type QuranRating, type QuranType } from "@/lib/quran";
@@ -9,7 +10,7 @@ import { Loader2, AlertCircle, CheckCircle2, Trash2, Plus, Search } from "lucide
 type Student = { uid: string; name: string; className: string };
 
 const bn = (n: number) => n.toLocaleString("bn-BD");
-const today = () => new Date().toISOString().slice(0, 10);
+const today = () => bdToday();
 const inputCls =
   "w-full rounded-sm border border-line bg-paper-raised px-3 py-2 text-sm text-ink outline-none focus:border-ink";
 
